@@ -11,7 +11,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copia e instala requerimientos Python en directorio aislado
-COPY requirements.txt .
+COPY app/requirements.txt .
 RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
 
 
@@ -26,7 +26,7 @@ WORKDIR /app
 COPY --from=builder /install /usr/local
 
 # Copia el código fuente de la aplicación
-COPY app.py .
+COPY app/app.py .
 
 # Variables de entorno por defecto
 ENV PORT=5000 \
