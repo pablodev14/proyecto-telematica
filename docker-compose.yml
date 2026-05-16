@@ -43,7 +43,7 @@ services:
     ports:
       - "80:80"                        # Puerto público
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
     depends_on:
       app:
         condition: service_healthy    # Espera a que Flask esté listo
